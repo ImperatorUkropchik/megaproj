@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
     public float gravity = -9.81f;
     public float jumpHeight = 2f;
 
+    public GameObject ScrPan;
+
     private CharacterController controller;
     private Vector3 velocity;
 
@@ -14,7 +16,7 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
 
-        Cursor.lockState = CursorLockMode.Locked;
+
     }
 
     void Update()
@@ -43,5 +45,12 @@ public class PlayerController : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
 
         controller.Move(velocity * Time.deltaTime);
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.CompareTag("Enemy"))
+        {
+            ScrPan.GetComponent<ScorePan>().ShowPan();
+        }
     }
 }

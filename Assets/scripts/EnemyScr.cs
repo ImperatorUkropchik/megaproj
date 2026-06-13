@@ -12,6 +12,8 @@ public class EnemyScr : MonoBehaviour
     private void Start()
     {
         player = GameObject.Find("Player").transform;
+        gameObject.GetComponent<AudioSource>().pitch = Random.Range(0.3f, 2);
+        gameObject.GetComponent<AudioSource>().Play();
     }
     void FixedUpdate()
     {
@@ -26,6 +28,10 @@ public class EnemyScr : MonoBehaviour
     public void TakeDamage(float damage)
     {
         Health -= damage;
-        if (Health <= 0) Destroy(gameObject);
+        if (Health <= 0)
+        {
+            GameObject.Find("Canvas").GetComponent<CanvaSCR>().kills++;
+            Destroy(gameObject);
+        }
     }
 }

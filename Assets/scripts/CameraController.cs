@@ -25,11 +25,12 @@ public class CameraController : MonoBehaviour
             Transform obj = ray.transform;
             if (Input.GetMouseButtonDown(0))
             {
+                AudioSource AS = gameObject.GetComponent<AudioSource>();
+                AS.PlayOneShot(AS.clip);
                 if (obj.CompareTag("Enemy"))
                 {
+                    Debug.Log("svs");
                     obj.GetComponent<EnemyScr>().TakeDamage(50);
-                    gameObject.GetComponent<AudioSource>().Play();
-                    
                 }
             }  
         }
